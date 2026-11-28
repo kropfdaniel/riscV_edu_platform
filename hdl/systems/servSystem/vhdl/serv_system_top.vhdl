@@ -2,7 +2,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity system_top is
+entity serv_system_top is
   port (
     clock       : in  std_logic; -- 50MHz
     n_reset     : in  std_logic;
@@ -31,9 +31,9 @@ entity system_top is
     nGreen      : out std_logic_vector(9 downto 0);
     nBlue       : out std_logic_vector(9 downto 0)
   );
-end entity system_top;
+end entity serv_system_top;
 
-architecture rtl of system_top is
+architecture rtl of serv_system_top is
     constant AddrBits : integer := 32;
     constant DataBits : integer := 32;
     constant priorityScheme : integer := 1;
