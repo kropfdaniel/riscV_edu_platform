@@ -43,7 +43,7 @@ begin
     clock <= not clock after c_clk_period / 2;
 
     -- Device Under Test
-    dut : entity work.system_top(rtl)
+    dut : entity work.serv_system_top(rtl)
         port map (
             clock       => clock,
             n_reset     => n_reset,

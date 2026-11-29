@@ -83,7 +83,7 @@ architecture sim of tb_uart_integration_top is
 
 begin
 
-    uut: entity work.system_top(rtl)
+    uut: entity work.serv_system_top(rtl)
         port map (
             clock       => s_clk,
             n_reset     => s_nreset,
