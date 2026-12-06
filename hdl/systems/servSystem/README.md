@@ -178,6 +178,16 @@ The following system behavior has been exercised in simulation:
 Black-box integration testbenches are in `verification/`, while the interrupt
 testbench is in `sw/interrupt_test/`.
 
+Run the system testbenches from this directory with:
+
+```sh
+make test
+```
+
+The target runs the benches listed in `scripts/testbenches.txt`, including the
+interrupt test with its simulation firmware. Waveforms, simulator logs, and
+the generated simulation firmware are stored under `build/test/`.
+
 The FPGA implementation has also been synthesized and placed/routed for the
 ECP5-85K target. The post-routing result for the 50 MHz system clock is a
-reported maximum frequency of **60.61 MHz** in the recorded nextpnr run.
+reported maximum frequency of 60.61 MHz in the recorded nextpnr run.
