@@ -70,7 +70,7 @@ architecture sim of tb_sram_integration_top is
 begin
 
     -- Instantiate your top level
-    uut: entity work.serv_system_top(rtl)
+    uut: entity work.servSystem_top(rtl)
         port map (
             clock       => s_clk,
             n_reset     => s_nreset,

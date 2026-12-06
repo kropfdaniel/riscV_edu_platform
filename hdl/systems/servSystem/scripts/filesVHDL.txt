@@ -1,4 +1,4 @@
 vhdl/picBus.vhdl
 vhdl/tickGenerator.vhdl
 vhdl/wishBoneSharedBusTop.vhdl
-vhdl/serv_system_top.vhdl
+vhdl/servSystem_top.vhdl

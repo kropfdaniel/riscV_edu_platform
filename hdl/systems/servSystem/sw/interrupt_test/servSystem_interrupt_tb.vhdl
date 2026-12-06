@@ -5,10 +5,10 @@ use std.env.finish;
 
 use work.firmware_pkg.all;
 
-entity serv_system_interrupt_tb is
-end entity serv_system_interrupt_tb;
+entity servSystem_interrupt_tb is
+end entity servSystem_interrupt_tb;
 
-architecture sim of serv_system_interrupt_tb is
+architecture sim of servSystem_interrupt_tb is
     constant c_clk_period : time := 20 ns; -- 50 MHz
 
     signal clock       : std_logic := '0';
@@ -43,7 +43,7 @@ begin
     clock <= not clock after c_clk_period / 2;
 
     -- Device Under Test
-    dut : entity work.serv_system_top(rtl)
+    dut : entity work.servSystem_top(rtl)
         port map (
             clock       => clock,
             n_reset     => n_reset,
