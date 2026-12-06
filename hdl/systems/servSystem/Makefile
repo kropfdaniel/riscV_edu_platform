@@ -36,7 +36,7 @@ JSON   := $(BUILD_DIR)/$(TOP).json
 CONFIG := $(BUILD_DIR)/$(TOP).config
 BIT    := $(BUILD_DIR)/$(TOP).bit
 
-.PHONY: all synth pnr bit prog info clean
+.PHONY: all synth pnr bit prog info timing clean
 
 all: bit
 
@@ -53,7 +53,7 @@ $(JSON): $(VHDL_FILES) $(FILE_LISTS) | $(BUILD_DIR)
 # 2. Place & Route
 $(CONFIG): $(JSON) $(LPF)
 	nextpnr-ecp5 --threads $(THREADS) --timing-allow-fail --85k --package CABGA381 \
-		--json $< --lpf $(LPF) --textcfg $@
+		--json $< --lpf $(LPF) --textcfg $@ --log $(BUILD_DIR)/nextpnr.log
 
 # 3. Pack Bitstream
 $(BIT): $(CONFIG)
@@ -73,6 +73,10 @@ info:
 	@echo "LPF:        $(LPF)"
 	@echo "VHDL_FILES:"
 	@for f in $(VHDL_FILES); do echo "  $$f"; done
+
+timing:
+	@grep -E 'Max frequency for clock' $(BUILD_DIR)/nextpnr.log | tail -n 1 || echo "run 'make' first"
+	@grep -E 'Total LUT4s:|Total DFFs:|DP16KD:|MULT18X18D:' $(BUILD_DIR)/nextpnr.log | head -n 4 | sed 's/^Info: *//' || true
 
 clean:
 	rm -rf $(BUILD_DIR)
