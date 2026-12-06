@@ -22,10 +22,10 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity tb_spi_integration_top is
-end entity tb_spi_integration_top;
+entity servSystem_spi_integration_tb is
+end entity servSystem_spi_integration_tb;
 
-architecture sim of tb_spi_integration_top is
+architecture sim of servSystem_spi_integration_tb is
 
     signal s_clk       : std_logic := '0';
     signal s_nreset    : std_logic := '0';

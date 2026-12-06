@@ -1,0 +1,4 @@
+verification/servSystem_ram_integration_tb.vhdl
+verification/servSystem_spi_integration_tb.vhdl
+verification/servSystem_uart_integration_tb.vhdl
+sw/interrupt_test/servSystem_interrupt_tb.vhdl
