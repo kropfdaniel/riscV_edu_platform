@@ -110,6 +110,19 @@ into the Gecko5 user flash. The system itself does not load firmware from an SD
 card or other storage: after programming the user flash, reset the FPGA/board
 and SERV starts fetching from the XIP flash at `0x00000000`.
 
+### Programming the Gecko5 user flash
+
+Build the demo firmware from the SERV System directory:
+
+```sh
+make -C sw/demo
+```
+
+Then use `sw/demo/build/firmware_pkg.vhdl` with the instructions in
+[Gecko5-SPI-Flash-Programmer](https://github.com/kropfdaniel/Gecko5-SPI-Flash-Programmer) to program
+the firmware into the Gecko5 user flash. This is separate from `make prog`,
+which programs the FPGA bitstream.
+
 ## Building
 
 Run the FPGA build from this directory:

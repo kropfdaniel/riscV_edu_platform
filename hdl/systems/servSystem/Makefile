@@ -75,8 +75,12 @@ info:
 	@for f in $(VHDL_FILES); do echo "  $$f"; done
 
 timing:
-	@grep -E 'Max frequency for clock' $(BUILD_DIR)/nextpnr.log | tail -n 1 || echo "run 'make' first"
-	@grep -E 'Total LUT4s:|Total DFFs:|DP16KD:|MULT18X18D:' $(BUILD_DIR)/nextpnr.log | head -n 4 | sed 's/^Info: *//' || true
+	@if test -f $(BUILD_DIR)/nextpnr.log; then \
+		grep -E 'Max frequency for clock' $(BUILD_DIR)/nextpnr.log | tail -n 1; \
+		grep -E 'Total LUT4s:|Total DFFs:|DP16KD:|MULT18X18D:' $(BUILD_DIR)/nextpnr.log | head -n 4 | sed 's/^Info: *//' || true; \
+	else \
+		echo "run 'make' first"; \
+	fi
 
 clean:
 	rm -rf $(BUILD_DIR)

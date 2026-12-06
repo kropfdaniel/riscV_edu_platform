@@ -49,7 +49,7 @@ def generate_vhdl_package(bin_file, vhdl_file):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        print("Usage: python3 generate_rom.py <input.bin> <output_pkg.vhdl>")
+        print("Usage: python3 bin_to_vhdl.py <input.bin> <output_pkg.vhdl>")
         sys.exit(1)
         
     generate_vhdl_package(sys.argv[1], sys.argv[2])

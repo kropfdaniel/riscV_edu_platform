@@ -3,7 +3,7 @@ OBJCOPY = riscv64-unknown-elf-objcopy
 BUILD_DIR = build
 CFLAGS  = -march=rv32i_zicsr -mabi=ilp32 -O2 -ffreestanding -nostartfiles -nostdlib -Ilib -T linker.ld
 LIB_SOURCES = $(wildcard lib/*.c)
-ROM_GENERATOR = ../interrupt_test/firmware/generate_rom.py
+ROM_GENERATOR = ../tools/bin_to_vhdl.py
 
 FIRMWARE_ELF = $(BUILD_DIR)/firmware.elf
 FIRMWARE_BIN = $(BUILD_DIR)/firmware.bin

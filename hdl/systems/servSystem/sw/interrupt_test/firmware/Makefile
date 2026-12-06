@@ -25,8 +25,8 @@ $(FIRMWARE_SIM_ELF): start.S main.c linker.ld | $(BUILD_DIR)
 $(BUILD_DIR)/%.bin: $(BUILD_DIR)/%.elf
 	$(OBJCOPY) -O binary $< $@
 
-$(BUILD_DIR)/%_pkg.vhdl: $(BUILD_DIR)/%.bin generate_rom.py
-	python3 generate_rom.py $< $@
+$(BUILD_DIR)/%_pkg.vhdl: $(BUILD_DIR)/%.bin ../../tools/bin_to_vhdl.py
+	python3 ../../tools/bin_to_vhdl.py $< $@
 
 clean:
 	rm -rf $(BUILD_DIR)
